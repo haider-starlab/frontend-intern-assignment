@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens.
+ *
+ * Declared in `@theme` so Tailwind generates utilities from them
+ * (`bg-surface`, `text-muted`, `border-line`, …). One source of truth: the
+ * palette is never repeated as arbitrary hex values in component markup.
+ */
+@theme {
+  /* Surfaces */
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-sunken: #eef1f4;
+  --color-line: #d7dde3;
+  --color-line-strong: #b6c0ca;
+
+  /* Text */
+  --color-ink: #16202a;
+  --color-muted: #5a6b7a;
+
+  /* Brand / interactive */
+  --color-accent: #0b6ea9;
+  --color-accent-hover: #095b8c;
+  --color-accent-soft: #e3f0f8;
+
+  /* Semantic. Never the *only* carrier of meaning — everywhere these appear
+     they are paired with an icon or a text label. */
+  --color-critical: #b3261e;
+  --color-critical-soft: #fdeceb;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fdf3e2;
+  --color-info: #1f5f8b;
+  --color-info-soft: #e8f1f7;
+  --color-ok: #1c6b47;
+  --color-ok-soft: #e6f3ec;
+
+  /* Page shell width — drives `max-w-page`. */
+  --container-page: 1440px;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-canvas text-ink font-sans text-[15px] leading-normal antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply leading-tight text-balance;
+  }
+
+  /*
+   * Focus ring, defined once and never removed. Declaring it globally here is
+   * what guarantees the "visible focus" requirement instead of relying on each
+   * component to remember it.
+   */
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-accent rounded-sm;
+  }
+}
+
+@layer components {
+  /* Off-screen until focused. First tab stop on every page. */
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only absolute top-2 left-2 z-50 rounded-sm border border-line-strong
+      bg-surface px-4 py-2 font-semibold shadow-lg;
+  }
+}

@@ -1,18 +1,21 @@
-import "./style.css";
+import { Route, Routes } from 'react-router-dom';
+import { AppLayout } from './app/AppLayout';
+import { NotFound } from './app/NotFound';
+import { Overview } from './routes/Overview/Overview';
+import { SiteDetail } from './routes/SiteDetail/SiteDetail';
 
+/**
+ * Two routes, both deep-linkable. The layout route supplies the shared chrome
+ * so neither screen has to know about the header.
+ */
 export function App() {
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem', lineHeight: 1.6 }}>
-      <h1>FieldOps Console</h1>
-      <p>
-        The mock API is running. Open the network tab and try{' '}
-        <code>fetch(&apos;/api/summary&apos;).then((r) =&gt; r.json()).then(console.log)</code> in the
-        console.
-      </p>
-      <p>
-        Read <code>ASSIGNMENT.md</code> for what to build and <code>src/mock/README.md</code> for what
-        the mock layer gives you.
-      </p>
-    </main>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<Overview />} />
+        <Route path="sites/:siteId" element={<SiteDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }

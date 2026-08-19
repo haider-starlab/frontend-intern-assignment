@@ -2,3 +2,8 @@ dist
 coverage
 public/mockServiceWorker.js
 package-lock.json
+
+# The mock layer is supplied finished and is diffed against the original during
+# review. `npm run format` reformats it otherwise, which shows up as a spurious
+# 11-file diff. Excluded rather than remembering not to run the script.
+src/mock
