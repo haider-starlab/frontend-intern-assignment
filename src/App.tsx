@@ -1,9 +1,4 @@
-/**
- * Starting point. Replace all of this.
- *
- * There is deliberately no routing, styling or state management here —
- * those choices are yours to make and are part of what is being assessed.
- */
+import "./style.css";
 
 export function App() {
   return (
